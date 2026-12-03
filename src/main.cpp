@@ -32,7 +32,7 @@ void setup(){
   BoardInit();
   Serial.begin(BAUD);
   serialInit3_3V(BAUD);
-  init_pompe();
+  initPompe();
   delay(100);
   Serial.println("Initialisation complete");
 }
