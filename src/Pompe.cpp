@@ -10,13 +10,13 @@ void initPompe(void)
 void actionner_pompe_Gauche()
 {
    digitalWrite(PIN_POMPE_GAUCHE, HIGH);
-   delay(1000);
+   delay(POMPE_DELAY);
    digitalWrite(PIN_POMPE_GAUCHE, LOW);
 }
 
 void actionner_pompe_Droite()
 {
    digitalWrite(PIN_POMPE_DROITE, HIGH);
-   delay(1000);
+   delay(POMPE_DELAY);
    digitalWrite(PIN_POMPE_DROITE, LOW);
 }

@@ -31,6 +31,7 @@
 #define ETAT_ATTENTE 0
 #define ETAT_INTERACTION 1
 
+#define POMPE_DELAY 1000
 
 
 #endif
