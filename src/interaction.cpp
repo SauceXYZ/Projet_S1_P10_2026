@@ -28,7 +28,7 @@ void evoyerDebutEcran()
     Serial.println("debut");
     delay(300);
 }
-void interactionEcran(int& etat)
+int interactionEcran(int& etat)
 {
     if (digitalRead(BOUTONVERTPIN) == HIGH) {
     Serial2.println("vert");
@@ -51,15 +51,18 @@ void interactionEcran(int& etat)
     if(msg == BOISSON1){
       //verser boisson1
       Serial.println("boisson 1");
-      etat = 0;
+      etat = ETAT_REMPLISSAGE_VERRE;
+      return CHOIX_BOISSON1;
     }
     if(msg == BOISSON2){
       Serial.println("boisson 2");
       //verser boisson2
-      etat=0;
+      etat=ETAT_REMPLISSAGE_VERRE;
+      return CHOIX_BOISSON2;
     }
   }
 
   receptionRFID();
+  return -1;
 }
 

@@ -21,6 +21,9 @@
 //Pompe
 #define PIN_POMPE_DROITE 49
 #define PIN_POMPE_GAUCHE 47
+#define POMPE_DELAY 1000
+#define CHOIX_BOISSON1 0
+#define CHOIX_BOISSON2 1
 
 //Interaction
 #define BOUTONVERTPIN 40
@@ -28,10 +31,16 @@
 #define BOISSON1 "Jus de pomme"
 #define BOISSON2 "Jus d'orange"
 #define BAUD_RFID 9600
+
+
+//Etat Boucle Principale
 #define ETAT_ATTENTE 0
 #define ETAT_INTERACTION 1
+#define ETAT_DEPLACEMENT_VERRRE 2
+#define ETAT_REMPLISSAGE_VERRE 3
+#define ETAT_RETOUR_STATION 4
+#define ETAT_REMPLISSAGE_STATION
 
-#define POMPE_DELAY 1000
 
 
 #endif
