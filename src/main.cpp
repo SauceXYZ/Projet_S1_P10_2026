@@ -14,6 +14,7 @@ Inclure les librairies de functions que vous voulez utiliser
 #include "../config.h"
 #include "cupDetection.h"
 #include "Pompe.h"
+#include "interaction.h"
 
 /*
 Variables globales et defines
@@ -31,7 +32,10 @@ Fonctions d'initialisation (setup)
 void setup(){
   BoardInit();
   Serial.begin(BAUD);
+  Serial2.begin(BAUD);
+  Serial3.begin(BAUD_RFID);
   serialInit3_3V(BAUD);
+  initInteraction();
   init_pompe();
   delay(100);
   Serial.println("Initialisation complete");

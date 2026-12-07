@@ -22,6 +22,15 @@
 #define PIN_POMPE_DROITE 49
 #define PIN_POMPE_GAUCHE 47
 
+//Interaction
+#define BOUTONVERTPIN 40
+#define BOUTONORANGEPIN 38
+#define BOISSON1 "Jus de pomme"
+#define BOISSON2 "Jus d'orange"
+#define BAUD_RFID 9600
+#define ETAT_ATTENTE 0
+#define ETAT_INTERACTION 1
+
 
 
 #endif
