@@ -1,7 +1,7 @@
 #ifndef INTERACTION_H
 #define INTERACTION_H
 
-void interactionEcran(int&);
+int interactionEcran(int& etat);
 void evoyerDebutEcran(void);
 void initInteraction();
 
