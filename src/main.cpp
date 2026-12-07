@@ -1,12 +1,4 @@
 /*
-Projet: Le nom du script
-Equipe: Votre numero d'equipe
-Auteurs: Les membres auteurs du script
-Description: Breve description du script
-Date: Derniere date de modification
-*/
-
-/*
 Inclure les librairies de functions que vous voulez utiliser
 */
 #include <LibRobus.h>
@@ -18,12 +10,6 @@ Inclure les librairies de functions que vous voulez utiliser
 
 int etat = ETAT_ATTENTE;
 int choixBoisson = -1;
-
-/*
-Variables globales et defines
- -> defines...
- -> L'ensemble des fonctions y ont acces
-*/
 
 
 /*
