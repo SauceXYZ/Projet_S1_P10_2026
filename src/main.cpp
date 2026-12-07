@@ -16,6 +16,9 @@ Inclure les librairies de functions que vous voulez utiliser
 #include "Pompe.h"
 #include "interaction.h"
 
+int etat = ETAT_ATTENTE;
+int choixBoisson = -1;
+
 /*
 Variables globales et defines
  -> defines...
@@ -51,25 +54,46 @@ void loop()
   if(rx >= 0)
   {
     Serial.println(rx);
-    goToCup(rx);
   }
   else if(rx == -1)
   {
     Serial.println("STOP");
     stopCup();
   }
+  switch (etat)
+  {
+    case ETAT_ATTENTE:
+      // ETAT ATTENTE
+      break;
+    
+    case ETAT_DEPLACEMENT_VERRRE:
+      goToCup(rx);
+      break;
+    
+    case ETAT_INTERACTION:
+      choixBoisson = interactionEcran(etat);
+      break;
+    case ETAT_REMPLISSAGE_VERRE:
+      if(choixBoisson == CHOIX_BOISSON1)
+      {
+        actionner_pompe_Gauche();
+      }
+      else if(choixBoisson == CHOIX_BOISSON2)
+      {
+        actionner_pompe_Droite();
+      }
+      delay(1000);
+      etat = ETAT_RETOUR_STATION;
+      break;
+    case ETAT_RETOUR_STATION:
+    // a faire
+      break;
+    case ETAT_REMPLISSAGE_STATION:
+    // a faire
+      break;
 
-  if (ROBUS_IsBumper(LEFT)) 
-    {
-      stopCup();
-       actionner_pompe_Gauche();
-     }
- 
-    if (ROBUS_IsBumper(RIGHT)) 
-    {
-      stopCup();
-       actionner_pompe_Droite();
-     }
-
+    default:
+      break;
+  }
   
 }
