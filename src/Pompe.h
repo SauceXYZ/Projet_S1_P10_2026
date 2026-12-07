@@ -4,7 +4,7 @@
 #include <Arduino.h>
 
 
-void init_pompe(void);
+void initPompe(void);
 void actionner_pompe_Gauche(void);
 void actionner_pompe_Droite(void);
 

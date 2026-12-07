@@ -36,7 +36,7 @@ void setup(){
   Serial3.begin(BAUD_RFID);
   serialInit3_3V(BAUD);
   initInteraction();
-  init_pompe();
+  initPompe();
   delay(100);
   Serial.println("Initialisation complete");
 }
