@@ -41,6 +41,12 @@
 #define ETAT_RETOUR_STATION 4
 #define ETAT_REMPLISSAGE_STATION 5
 
+//IR
+#define IR_PIN 13
+
+#define IR_ADDRESS 0x00
+#define COKE       0x10
+#define RUM        0x11
 
 
 #endif

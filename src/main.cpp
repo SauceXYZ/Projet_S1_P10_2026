@@ -28,6 +28,7 @@ void setup(){
   initPompe();
   delay(100);
   Serial.println("Initialisation complete");
+  //Serial2.println("Initialisation complete");
 }
 
 /*
@@ -36,12 +37,12 @@ Fonctions de boucle infini
 */
 void loop() 
 {
-  int rx = Serial1RX();
+  static int rx = Serial1RX();
   if(rx >= 0)
   {
     Serial.println(rx);
   }
-  else if(rx == -1)
+  else if(rx < 0)
   {
     Serial.println("STOP");
     stopCup();
@@ -49,11 +50,35 @@ void loop()
   switch (etat)
   {
     case ETAT_ATTENTE:
-      // ETAT ATTENTE
+      //Serial.println("En attente d'un verre");
+       if(rx >= 0)
+        {
+          Serial.println("En route!");
+          etat = ETAT_DEPLACEMENT_VERRRE;
+        }
       break;
     
     case ETAT_DEPLACEMENT_VERRRE:
-      goToCup(rx);
+      if(rx >= 0)
+      {
+        goToCup(rx);
+      }
+      else if(rx == -2)
+      {
+        stopCup();
+        Serial.println("Arrivee au verre");
+        etat = ETAT_INTERACTION;
+      }
+      else if(rx == -1)
+      {
+        Serial.println("J'ai perdu le verre");
+        stopCup();
+      }
+      else
+      {
+        Serial.println("Erreur de detection");
+        stopCup();
+      }
       break;
     
     case ETAT_INTERACTION:
