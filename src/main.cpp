@@ -1,6 +1,7 @@
 /*
 Inclure les librairies de functions que vous voulez utiliser
 */
+#include <Arduino.h>
 #include <LibRobus.h>
 #include "robusSerial.h"
 #include "../config.h"
@@ -29,7 +30,8 @@ void setup(){
   initPompe();
   delay(100);
   Serial.println("Initialisation complete");
-  //Serial2.println("Initialisation complete");
+
+  Serial2.println("Initialisation complete");
 }
 
 /*
@@ -47,16 +49,23 @@ void loop()
   else if(rx < 0 && rx != -3)
   {
     Serial.println("STOP");
+    Serial2.println("debut");
     stopCup();
   }
+  
   switch (etat)
   {
     case ETAT_ATTENTE:
-      //Serial.println("En attente d'un verre");
        if(rx >= 0)
         {
           Serial.println("En route!");
+          Serial2.println("deplacement");
           etat = ETAT_DEPLACEMENT_VERRRE;
+        }
+        else
+        {
+          Serial2.println("attente");
+          delay(500);
         }
       break;
     

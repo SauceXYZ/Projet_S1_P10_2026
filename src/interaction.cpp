@@ -14,7 +14,7 @@ void receptionRFID()
         String msg = Serial3.readStringUntil('\n');
         msg.trim();
         msg = msg.substring(1, 13);
-        Serial.println(msg);
+        //Serial.println(msg);
         if(msg == "480073E64D90")
         {
             Serial2.println("rfid");
@@ -48,18 +48,18 @@ int interactionEcran(int& etat)
   {
     String msg = Serial2.readStringUntil('\n');
     msg.trim();
-    if(msg == BOISSON1){
-      //verser boisson1
-      Serial.println("boisson 1");
-      etat = ETAT_REMPLISSAGE_VERRE;
-      return CHOIX_BOISSON1;
-    }
-    if(msg == BOISSON2){
-      Serial.println("boisson 2");
-      //verser boisson2
-      etat=ETAT_REMPLISSAGE_VERRE;
-      return CHOIX_BOISSON2;
-    }
+    // if(msg == BOISSON1){
+    //   //verser boisson1
+    //   Serial.println("boisson 1");
+    //   etat = ETAT_REMPLISSAGE_VERRE;
+    //   return CHOIX_BOISSON1;
+    //}
+    // if(msg == BOISSON2){
+    //   Serial.println("boisson 2");
+    //   //verser boisson2
+    //   etat=ETAT_REMPLISSAGE_VERRE;
+    //   return CHOIX_BOISSON2;
+    //}
   }
 
   receptionRFID();

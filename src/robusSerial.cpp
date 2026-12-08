@@ -18,7 +18,6 @@ int Serial1RX(void)
     while(Serial1.available() > 0)
     {
         char c = Serial1.read();
-        Serial.print(c);
 
         if(c == '-')
         {
