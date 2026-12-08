@@ -12,7 +12,7 @@ Class to interface some of the ArduinoX "on board" functionnalities
   ArduinoX __AX__;
   SoftTimer __timer__[MAX_N_TIMER];
   AudioPlayer __audio__;
-  DisplayLCD __display__;
+  //DisplayLCD __display__;
   VexQuadEncoder __vex__;
   //IRrecv __irrecv__(IR_RECV_PIN);
 
@@ -41,9 +41,9 @@ void AudioInit(){
   __audio__.init(SerialAudio);
 }
 
-void DisplayInit(){
-  __display__.init();
-}
+// void DisplayInit(){
+//   __display__.init();
+// }
 
 void BluetoothInit(){
   // Init serial bluetooth
@@ -106,21 +106,21 @@ float SONAR_GetRange(uint8_t id){
   return __Robus__.getRangeSonar(id);
 };
 
-void DISPLAY_SetCursor(uint8_t row, uint8_t column){
-  __display__.setCursor(column,row);
-};
+// void DISPLAY_SetCursor(uint8_t row, uint8_t column){
+//   __display__.setCursor(column,row);
+// };
 
-void DISPLAY_Printf(String msg){
-  __display__.print(msg);
-};
+// void DISPLAY_Printf(String msg){
+//   __display__.print(msg);
+// };
 
-void DISPLAY_NewLine(){
-  __display__.newLine();
-};
+// void DISPLAY_NewLine(){
+//   __display__.newLine();
+// };
 
-void DISPLAY_Clear(){
-  __display__.clear();
-};
+// void DISPLAY_Clear(){
+//   __display__.clear();
+// };
 
 float AX_GetVoltage(){
   return __AX__.getVoltage();
@@ -228,9 +228,11 @@ void BLUETOOTH_setCallback(void (*f)()){
   BT_func = f;
 };
 
-void serialEvent2(){
-  BT_func();
-};
+void serialEvent2() {
+  if (BT_func != nullptr) {
+    BT_func();
+  }
+}
 
 void BLUETOOTH_readCallback(){
   String inputString;
