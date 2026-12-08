@@ -7,6 +7,7 @@ Inclure les librairies de functions que vous voulez utiliser
 #include "cupDetection.h"
 #include "Pompe.h"
 #include "interaction.h"
+#include "IR.h"
 
 int etat = ETAT_ATTENTE;
 int choixBoisson = -1;
@@ -37,12 +38,13 @@ Fonctions de boucle infini
 */
 void loop() 
 {
-  static int rx = Serial1RX();
+  static int rx = -3;
+  rx = Serial1RX();
   if(rx >= 0)
   {
     Serial.println(rx);
   }
-  else if(rx < 0)
+  else if(rx < 0 && rx != -3)
   {
     Serial.println("STOP");
     stopCup();
@@ -74,6 +76,10 @@ void loop()
         Serial.println("J'ai perdu le verre");
         stopCup();
       }
+      else if(rx == -3)
+      {
+       break; 
+      }
       else
       {
         Serial.println("Erreur de detection");
@@ -100,7 +106,7 @@ void loop()
     // a faire
       break;
     case ETAT_REMPLISSAGE_STATION:
-    // a faire
+      // a faire
       break;
 
     default:

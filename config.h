@@ -45,8 +45,8 @@
 #define IR_PIN 13
 
 #define IR_ADDRESS 0x00
-#define COKE       0x10
-#define RUM        0x11
+#define BOISSON1       0x10
+#define BOISSON2        0x11
 
 
 #endif
