@@ -21,7 +21,7 @@
 //Pompe
 #define PIN_POMPE_DROITE 49
 #define PIN_POMPE_GAUCHE 47
-#define POMPE_DELAY 1000
+#define POMPE_DELAY 1500
 #define CHOIX_BOISSON1 0
 #define CHOIX_BOISSON2 1
 
@@ -45,8 +45,14 @@
 #define IR_PIN 13
 
 #define IR_ADDRESS 0x00
-#define BOISSON1       0x10
-#define BOISSON2        0x11
+#define IR_BOISSON1       0x10
+#define  IR_BOISSON2        0x11
 
+//Mouvement predefini
+#define TEMPS_RECULER 1300
+#define VITESSE_RECULER 0.15
+#define VITESSE_AVANCER 0.15
+#define VITESSE_TOURNER180 0.15
+#define PULSE_TOURNER180 3980
 
 #endif

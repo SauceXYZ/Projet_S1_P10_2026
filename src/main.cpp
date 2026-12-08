@@ -8,6 +8,7 @@ Inclure les librairies de functions que vous voulez utiliser
 #include "cupDetection.h"
 #include "Pompe.h"
 #include "interaction.h"
+#include "deplacement.h"
 #include "IR.h"
 
 int etat = ETAT_ATTENTE;
@@ -41,16 +42,23 @@ Fonctions de boucle infini
 void loop() 
 {
   static int rx = -3;
-  rx = Serial1RX();
-  if(rx >= 0)
+  if(etat != ETAT_INTERACTION)
+  {
+     rx = Serial1RX();
+  if(rx >= 0 && rx < VID_WIDTH)
   {
     Serial.println(rx);
   }
-  else if(rx < 0 && rx != -3)
+  else if(rx == -2)
+  {
+    stopCup();
+  }
+  else if(rx < 0 && rx != -3 && rx != -2)
   {
     Serial.println("STOP");
-    Serial2.println("debut");
+    Serial2.println("attente");
     stopCup();
+  }
   }
   
   switch (etat)
@@ -78,6 +86,7 @@ void loop()
       {
         stopCup();
         Serial.println("Arrivee au verre");
+        evoyerDebutEcran();
         etat = ETAT_INTERACTION;
       }
       else if(rx == -1)
@@ -100,19 +109,31 @@ void loop()
       choixBoisson = interactionEcran(etat);
       break;
     case ETAT_REMPLISSAGE_VERRE:
+    Serial.println("Remplissage du verre");
       if(choixBoisson == CHOIX_BOISSON1)
       {
+        Serial.println("Actionner pompe gauche");
         actionner_pompe_Gauche();
       }
       else if(choixBoisson == CHOIX_BOISSON2)
       {
+        Serial.println("Actionner pompe droite");
         actionner_pompe_Droite();
       }
+      else
+      {
+        Serial.println("Erreur de choix de boisson");
+      }
       delay(1000);
+      recule_temps(TEMPS_RECULER);
+      tourner180();
       etat = ETAT_RETOUR_STATION;
       break;
     case ETAT_RETOUR_STATION:
-    // a faire
+      if(rx >= 0)
+      {
+        goToCup(rx);
+      }
       break;
     case ETAT_REMPLISSAGE_STATION:
       // a faire

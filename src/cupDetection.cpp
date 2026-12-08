@@ -26,7 +26,7 @@ int goToCup(int posx)
     if (posx < 0)
     {return -1;} 
     float pid_out = pidStep(posx);
-    avance(pid_out);
+    avance_offset(pid_out);
     return 0;
 }
 

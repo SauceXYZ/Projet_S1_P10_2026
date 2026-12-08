@@ -14,7 +14,7 @@ void receptionRFID()
         String msg = Serial3.readStringUntil('\n');
         msg.trim();
         msg = msg.substring(1, 13);
-        //Serial.println(msg);
+        Serial.println(msg);
         if(msg == "480073E64D90")
         {
             Serial2.println("rfid");
@@ -40,26 +40,29 @@ int interactionEcran(int& etat)
     Serial.println("orange");
     delay(300);
   }
-  /*Serial1.println("Rhum");
-  delay(2000);
-  Serial1.println("Coke");
-  delay(2000);*/
+
   if (Serial2.available()) 
   {
     String msg = Serial2.readStringUntil('\n');
     msg.trim();
-    // if(msg == BOISSON1){
-    //   //verser boisson1
-    //   Serial.println("boisson 1");
-    //   etat = ETAT_REMPLISSAGE_VERRE;
-    //   return CHOIX_BOISSON1;
-    //}
-    // if(msg == BOISSON2){
-    //   Serial.println("boisson 2");
-    //   //verser boisson2
-    //   etat=ETAT_REMPLISSAGE_VERRE;
-    //   return CHOIX_BOISSON2;
-    //}
+    //Serial.println(msg);
+    if(msg == BOISSON1){
+      //verser boisson1
+      Serial.println("boisson 1");
+      etat = ETAT_REMPLISSAGE_VERRE;
+      return CHOIX_BOISSON1;
+    }
+    else if(msg == BOISSON2){
+      Serial.println("boisson 2");
+      //verser boisson2
+      etat=ETAT_REMPLISSAGE_VERRE;
+      return CHOIX_BOISSON2;
+    }
+    else if(msg == "annuler"){
+      Serial.println("retour");
+      etat = ETAT_ATTENTE;
+      return -1;
+    }
   }
 
   receptionRFID();
