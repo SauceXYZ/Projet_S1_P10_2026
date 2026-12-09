@@ -86,6 +86,7 @@ void loop()
       {
         stopCup();
         Serial.println("Arrivee au verre");
+        AX_BuzzerON(50,100);
         evoyerDebutEcran();
         etat = ETAT_INTERACTION;
       }
