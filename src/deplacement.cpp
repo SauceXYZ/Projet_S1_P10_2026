@@ -47,9 +47,40 @@ void tourner180(void)
 {
     ENCODER_Reset(RIGHT);
     ENCODER_Reset(LEFT);
-    MOTOR_SetSpeed(RIGHT, VITESSE_TOURNER180);
-    MOTOR_SetSpeed(LEFT, -VITESSE_TOURNER180);
+    MOTOR_SetSpeed(RIGHT, VITESSE_TOURNER);
+    MOTOR_SetSpeed(LEFT, -VITESSE_TOURNER);
     while(ENCODER_Read(RIGHT) < PULSE_TOURNER180 || ENCODER_Read(LEFT) > -PULSE_TOURNER180);
     MOTOR_SetSpeed(RIGHT, 0);
     MOTOR_SetSpeed(LEFT, 0);
+}
+
+void scanCup(void)
+{
+    static bool scanning = false;
+    static bool tournerDroite = false;
+    if(!scanning)
+    {
+        scanning = true;
+        MOTOR_SetSpeed(RIGHT, VITESSE_TOURNER);
+        MOTOR_SetSpeed(LEFT, -VITESSE_TOURNER);
+        ENCODER_Reset(RIGHT);
+        ENCODER_Reset(LEFT);
+        tournerDroite = true;
+    }
+    if((ENCODER_Read(RIGHT) >= PULSE_TOURNER90 || ENCODER_Read(LEFT) <= -PULSE_TOURNER90) && tournerDroite)
+    {
+        tournerDroite = false;
+        MOTOR_SetSpeed(RIGHT, -VITESSE_TOURNER);
+        MOTOR_SetSpeed(LEFT, VITESSE_TOURNER);
+        ENCODER_Reset(RIGHT);
+        ENCODER_Reset(LEFT);
+    }
+    else if((ENCODER_Read(RIGHT) <= -PULSE_TOURNER90 || ENCODER_Read(LEFT) >= PULSE_TOURNER90) && !tournerDroite)
+    {
+        MOTOR_SetSpeed(RIGHT, 0);
+        MOTOR_SetSpeed(LEFT, 0);
+        ENCODER_Reset(RIGHT);
+        ENCODER_Reset(LEFT);
+    }
+
 }
