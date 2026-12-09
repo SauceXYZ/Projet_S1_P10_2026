@@ -13,7 +13,8 @@ Inclure les librairies de functions que vous voulez utiliser
 
 int etat = ETAT_ATTENTE;
 int choixBoisson = -1;
-
+int niveauLiquide1 = 0;
+int niveauLiquide2 = 0;
 
 /*
 Fonctions d'initialisation (setup)
@@ -129,15 +130,53 @@ void loop()
       recule_temps(TEMPS_RECULER);
       tourner180();
       etat = ETAT_RETOUR_STATION;
+      niveauLiquide1 -= VOLUME_LIQUIDE_VERSE;
+      niveauLiquide2 -= VOLUME_LIQUIDE_VERSE;
       break;
     case ETAT_RETOUR_STATION:
       if(rx >= 0)
       {
         goToCup(rx);
       }
+      else if(rx == -2)
+      {
+        stopCup();
+        Serial.println("Arrivee a la station");
+        etat = ETAT_REMPLISSAGE_STATION;
+      }
+      else if(rx == -1)
+      {
+        Serial.println("J'ai perdu la station");
+        stopCup();
+      }
+      else if(rx == -3)
+      {
+       break; 
+      }
+      else
+      {
+        Serial.println("Erreur de detection");
+        stopCup();
+      }
       break;
     case ETAT_REMPLISSAGE_STATION:
-      // a faire
+      if(niveauLiquide1 < VOLUME_REMPLISSAGE)
+      {
+        Serial.println("Remplissage boisson 1");
+        actionner_pompe_Gauche();
+        niveauLiquide1 += VOLUME_REMPLISSAGE;
+      }
+      if(niveauLiquide2 < VOLUME_REMPLISSAGE)
+      {
+        Serial.println("Remplissage boisson 2");
+        actionner_pompe_Droite();
+        niveauLiquide2 += VOLUME_REMPLISSAGE;
+      }
+
+      recule_temps(TEMPS_RECULER_STATION);
+      tourner180();
+
+      etat = ETAT_ATTENTE;
       break;
 
     default:
