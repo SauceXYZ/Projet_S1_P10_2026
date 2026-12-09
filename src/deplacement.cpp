@@ -18,8 +18,8 @@ float clamp(float max, float min, float valeur)
 void avance_offset(float offset)
 {
     offset = clamp(1, -1, offset / MAX_DEPLACEMENT_OFFSET);
-    float vitesseDroit = MaxSpeed * (1.0f -max(0.0f, offset));
-    float vitesseGauche = MaxSpeed * (1.0f -max(0.0f, -offset));
+    float vitesseDroit = VITESSE_MAXIMAL * (1.0f -max(0.0f, offset));
+    float vitesseGauche = VITESSE_MAXIMAL * (1.0f -max(0.0f, -offset));
 
     MOTOR_SetSpeed(RIGHT, vitesseDroit);
     MOTOR_SetSpeed(LEFT, vitesseGauche);

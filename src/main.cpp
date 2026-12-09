@@ -15,6 +15,7 @@ int etat = ETAT_ATTENTE;
 int choixBoisson = -1;
 int niveauLiquide1 = 0;
 int niveauLiquide2 = 0;
+char objetDetecte = ' ';
 
 /*
 Fonctions d'initialisation (setup)
@@ -45,7 +46,7 @@ void loop()
   static int rx = -3;
   if(etat != ETAT_INTERACTION)
   {
-     rx = Serial1RX();
+     rx = Serial1RX(objetDetecte);
   if(rx >= 0 && rx < VID_WIDTH)
   {
     Serial.println(rx);
@@ -58,14 +59,14 @@ void loop()
   {
     Serial.println("STOP");
     Serial2.println("attente");
-    stopCup();
+    //stopCup();
   }
   }
   
   switch (etat)
   {
     case ETAT_ATTENTE:
-       if(rx >= 0)
+       if(rx >= 0 && rx < VID_WIDTH && objetDetecte == CUP)
         {
           Serial.println("En route!");
           Serial2.println("deplacement");
@@ -73,8 +74,7 @@ void loop()
         }
         else
         {
-          Serial2.println("attente");
-          delay(500);
+          scanCup();
         }
       break;
     
@@ -134,7 +134,7 @@ void loop()
       niveauLiquide2 -= VOLUME_LIQUIDE_VERSE;
       break;
     case ETAT_RETOUR_STATION:
-      if(rx >= 0)
+      if(rx >= 0 && objetDetecte == STATION)
       {
         goToCup(rx);
       }
