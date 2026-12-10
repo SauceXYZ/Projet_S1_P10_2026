@@ -3,7 +3,6 @@
 #include "pid.h"
 #include "mouvement.h"
 #include "contourne_mur.h"
-#include "suiveurPID.h"
 #include "quille.h"
 #include "capteurCouleur.h"
 #include "receptionIR.h"
