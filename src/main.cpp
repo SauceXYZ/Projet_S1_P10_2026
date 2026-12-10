@@ -13,11 +13,12 @@ Inclure les librairies de functions que vous voulez utiliser
 
 int etat = ETAT_ATTENTE;
 int choixBoisson = -1;
-int niveauLiquide1 = 0;
-int niveauLiquide2 = 0;
+int niveauLiquide1 = VOLUME_REMPLISSAGE;
+int niveauLiquide2 = VOLUME_REMPLISSAGE;
 int positionCup = -3;
 int grosseurCup = -3;
 int positionStation = -3;
+int grosseurStation = -3;
 /*
 Fonctions d'initialisation (setup)
  -> Se fait appeler au debut du programme
@@ -36,6 +37,7 @@ void setup(){
   Serial.println("Initialisation complete");
 
   Serial2.println("Initialisation complete");
+
 }
 
 /*
@@ -46,25 +48,27 @@ void loop()
 {
   if(etat != ETAT_INTERACTION)
   {
-    Serial1RX(positionCup, positionStation, grosseurCup);
-    if(positionCup >= 0 && positionCup < VID_WIDTH)
-    {
-      Serial.println(positionCup);
-    }
-    else if(positionCup == -2)
-    {
-      Serial.println("STOP");
-      stopCup();
-    }
-    else if(positionCup < 0 && positionCup != -3 && positionCup != -2)
-    {
-      Serial2.println("attente");
-      //stopCup();
-    }
+    Serial1RX(positionCup, positionStation, grosseurCup, grosseurStation);
+    // if(positionCup >= 0 && positionCup < VID_WIDTH)
+    // {
+    //   Serial.println(positionCup);
+    // }
+    // else if(positionCup == -2)
+    // {
+    //   Serial.println("STOP");
+    //   stopCup();
+    // }
+    // else if(positionCup < 0 && positionCup != -3 && positionCup != -2)
+    // {
+    //   Serial2.println("attente");
+    //   //stopCup();
+    // }
   }
 
   switch (etat)
   {
+    /////////////////////////////////////////////////////////////////////////ATTENTE
+
     case ETAT_ATTENTE:
        if(positionCup >= 0 && positionCup < VID_WIDTH)
         {
@@ -76,10 +80,10 @@ void loop()
         }
         else
         {
-          scanCup();
+          //scanCup();
         }
       break;
-    
+/////////////////////////////////////////////////////////////////////////DEPLACEMENT VERRE
     case ETAT_DEPLACEMENT_VERRRE:
       if(positionCup >= 0)
       {
@@ -108,7 +112,7 @@ void loop()
         stopCup();
       }
       break;
-    
+/////////////////////////////////////////////////////////////////////////INTERACTION
     case ETAT_INTERACTION:
       if(SKIP_INTERACTION)
       {
@@ -118,17 +122,21 @@ void loop()
       }
       choixBoisson = interactionEcran(etat);
       break;
+
+///////////////////////////////////////////////////////////////////////////REMPLISSAGE
     case ETAT_REMPLISSAGE_VERRE:
     Serial.println("Remplissage du verre");
       if(choixBoisson == CHOIX_BOISSON1)
       {
         Serial.println("Actionner pompe gauche");
         actionner_pompe_Gauche();
+        niveauLiquide1 -= VOLUME_LIQUIDE_VERSE;
       }
       else if(choixBoisson == CHOIX_BOISSON2)
       {
         Serial.println("Actionner pompe droite");
         actionner_pompe_Droite();
+        niveauLiquide2 -= VOLUME_LIQUIDE_VERSE;
       }
       else
       {
@@ -137,51 +145,57 @@ void loop()
       delay(1000);
       recule_temps(TEMPS_RECULER);
       tourner180();
+      stopCup();
       etat = ETAT_RETOUR_MAISON;
-      niveauLiquide1 -= VOLUME_LIQUIDE_VERSE;
-      niveauLiquide2 -= VOLUME_LIQUIDE_VERSE;
+      delay(500);
       break;
+/////////////////////////////////////////////////////////////////////////RETOUR MAISON
     case ETAT_RETOUR_MAISON:
-      static bool vaVersMaison = false;
-      if(!vaVersMaison)
+    static bool stationTrouve = false;
+      if(positionStation>=0 && grosseurStation > MAX_STATION_GROSSEUR) //&& grosseurStation>quelquechose
       {
-        Serial.print("Pos station"); Serial.println(positionStation);
+        //Serial.println(grosseurStation);
+        goToCup(positionStation);
+        stationTrouve = true;
       }
-      while(positionStation <= 0 && !vaVersMaison)
+      else if(stationTrouve)
       {
-        Serial1RX(positionCup, positionStation, grosseurCup);
-        if(positionStation<=0)
+        Serial.println("Arrive station");
+        delay(100);
+        tourner180();
+        delay(500);
+        if(niveauLiquide1 < SEUIL_REMPLISSAGE || niveauLiquide2 < SEUIL_REMPLISSAGE)
         {
-          scanCup();
+          Serial.println("Reservoir vide remplissage");
+          etat = ETAT_REMPLISSAGE_STATION;
+          grosseurStation = -3;
+          stationTrouve = false;
+        }
+        else
+        {
+          Serial.println("Reservoirs pas vide");
+          etat = ETAT_ATTENTE;
+          grosseurStation = -3;
+          stationTrouve = false;
         }
       }
-      vaVersMaison = true;
-      if(positionCup > 0 && vaVersMaison && grosseurCup < STATION_GROSSEUR_CUP)
-      {
-        goToCup(positionCup);
-      }
-      else if ((positionCup == -2 || positionCup == -1) && vaVersMaison)
+      else
       {
         stopCup();
-        delay(250);
-        tourner180();
-        vaVersMaison = false;
-        etat = ETAT_REMPLISSAGE_STATION;
-        stopCup();
-        while(true);
       }
-
       break;
+/////////////////////////////////////////////////////////////////////////REMPLISSAGE STATION
     case ETAT_REMPLISSAGE_STATION:
 
       recule_temps(TEMPS_RECULER_STATION);
+      while(1);
 
       if(niveauLiquide1 < VOLUME_REMPLISSAGE)
       {
         Serial.println("Remplissage boisson 1");
         niveauLiquide1 += VOLUME_REMPLISSAGE;
       }
-      if(niveauLiquide2 < VOLUME_REMPLISSAGE)
+      else if(niveauLiquide2 < VOLUME_REMPLISSAGE)
       {
         Serial.println("Remplissage boisson 2");
         niveauLiquide2 += VOLUME_REMPLISSAGE;

@@ -9,7 +9,7 @@ int serialInit3_3V(unsigned long baud)
     
 }
 
-void Serial1RX(int &cup, int &station, int &grosseur)
+void Serial1RX(int &cup, int &station, int &grosseurCup, int &grosseurStation)
 {
     // A line can arrive across several calls to Serial1RX().
     static int data = 0;
@@ -19,7 +19,7 @@ void Serial1RX(int &cup, int &station, int &grosseur)
     while(Serial1.available() > 0)
     {
         char c = Serial1.read();
-        if(c == CUP || c == STATION || c == GROSSEUR )
+        if(c == CUP || c == STATION || c == GROSSEUR_CUP || c == GROSSEUR_STATION )
         {
             objet = c;
         }
@@ -45,27 +45,32 @@ void Serial1RX(int &cup, int &station, int &grosseur)
             if(objet == CUP)
             {
                 cup = completedData;
-                station = -3;
-                grosseur = -3;
+                //station = -3;
+                //grosseur = -3;
                 return;
             }
             else if(objet == STATION)
             {
-                cup = -3;
+                //cup = cup;
                 station = completedData;
-                grosseur = -3;
+                //grosseur = -3;
                 return;
             }
-            else if(objet == GROSSEUR)
+            else if(objet == GROSSEUR_CUP)
             {
-                cup = -3;
-                station = -3;
-                grosseur = completedData;
+                //cup = -3;
+                //station = -3;
+                grosseurCup = completedData;
+                return;
+            }
+            else if(objet == GROSSEUR_STATION)
+            {
+                grosseurStation = completedData;
                 return;
             }
         }
     }
 
-    cup = -3;
-    station = -3;
+    //cup = -3;
+    //station = -3;
 }

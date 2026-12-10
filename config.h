@@ -21,7 +21,8 @@
 //Reception RPI
 #define CUP 'c'
 #define STATION 's'
-#define GROSSEUR 'g'
+#define GROSSEUR_CUP 'g'
+#define GROSSEUR_STATION 'f'
 
 //Pompe
 #define PIN_POMPE_DROITE 49
@@ -51,7 +52,7 @@
 
 
 //IR
-#define IR_PIN 13
+#define IR_PIN 45
 
 #define IR_ADDRESS 0x00
 #define IR_BOISSON1 0x10
@@ -61,15 +62,18 @@
 #define TEMPS_RECULER 1300
 #define VITESSE_RECULER 0.15
 #define VITESSE_AVANCER 0.15
-#define VITESSE_TOURNER 0.15
-#define PULSE_TOURNER180 3980
+#define VITESSE_TOURNER 0.10
+#define PULSE_TOURNER180 3900
 #define PULSE_TOURNER90 PULSE_TOURNER180/2
+#define PULSE_TOURNER5 PULSE_TOURNER180/36
+#define SCAN_CUP_ANGLE 45 // Degrees on each side, in multiples of 5
 
 
 //station
-#define VOLUME_REMPLISSAGE 125
-#define TEMPS_RECULER_STATION 1500
+#define VOLUME_REMPLISSAGE 135
+#define TEMPS_RECULER_STATION 3300
 #define TEMPS_AVANCE_STATION 1500
-#define STATION_GROSSEUR_CUP 348
+#define MAX_STATION_GROSSEUR 714
+#define SEUIL_REMPLISSAGE 10
 
 #endif

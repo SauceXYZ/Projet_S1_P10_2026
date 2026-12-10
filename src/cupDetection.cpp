@@ -11,18 +11,6 @@ static unsigned long timefin = 0;
 
 float pidStep(int mesure);
 
-int getCupPosition(void)
-{
-    int data;
-    int null;
-    Serial1RX(data,null,null);
-    if(data > 0)
-    {
-        return data;
-    }
-    return -1;
-}
-
 int goToCup(int posx)
 {
     if (posx < 0)

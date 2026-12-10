@@ -12,10 +12,11 @@ void receptionRFID()
     if(Serial3.available())
     {
         String msg = Serial3.readStringUntil('\n');
+        Serial.println(msg);
         msg.trim();
         msg = msg.substring(1, 13);
         Serial.println(msg);
-        if(msg == "480073E64D90")
+        if(msg == "480073E64D90" || msg == "480073DE9A7F" || msg == "48007593EF41")
         {
             Serial2.println("rfid");
         }
@@ -64,7 +65,7 @@ int interactionEcran(int& etat)
       return -1;
     }
   }
-  if(!SKIP_RFID)
+  if(SKIP_RFID)
   {
     Serial2.println("rfid");
 
