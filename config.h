@@ -21,6 +21,7 @@
 //Reception RPI
 #define CUP 'c'
 #define STATION 's'
+#define GROSSEUR 'g'
 
 //Pompe
 #define PIN_POMPE_DROITE 49

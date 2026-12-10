@@ -15,7 +15,7 @@ int getCupPosition(void)
 {
     int data;
     int null;
-    Serial1RX(data,null);
+    Serial1RX(data,null,null);
     if(data > 0)
     {
         return data;

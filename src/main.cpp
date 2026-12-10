@@ -16,6 +16,7 @@ int choixBoisson = -1;
 int niveauLiquide1 = 0;
 int niveauLiquide2 = 0;
 int positionCup = -3;
+int grosseurCup = -3;
 int positionStation = -3;
 /*
 Fonctions d'initialisation (setup)
@@ -45,7 +46,7 @@ void loop()
 {
   if(etat != ETAT_INTERACTION)
   {
-    Serial1RX(positionCup, positionStation);
+    Serial1RX(positionCup, positionStation, grosseurCup);
     if(positionCup >= 0 && positionCup < VID_WIDTH)
     {
       Serial.println(positionCup);
@@ -148,7 +149,7 @@ void loop()
       }
       while(positionStation <= 0 && !vaVersMaison)
       {
-        Serial1RX(positionCup, positionStation);
+        Serial1RX(positionCup, positionStation, grosseurCup);
         if(positionStation<=0)
         {
           scanCup();
