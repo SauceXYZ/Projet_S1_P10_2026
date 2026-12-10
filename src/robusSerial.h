@@ -3,6 +3,6 @@
 
 int serialInit3_3V(unsigned long baud);
 
-int Serial1RX(char &objet);
+void Serial1RX(int &cup, int &station);
 
 #endif

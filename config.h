@@ -36,6 +36,8 @@
 #define BOISSON1 "Jus de pomme"
 #define BOISSON2 "Jus d'orange"
 #define BAUD_RFID 9600
+#define SKIP_RFID false
+#define SKIP_INTERACTION true
 
 
 //Etat Boucle Principale
@@ -43,15 +45,16 @@
 #define ETAT_INTERACTION 1
 #define ETAT_DEPLACEMENT_VERRRE 2
 #define ETAT_REMPLISSAGE_VERRE 3
-#define ETAT_RETOUR_STATION 4
+#define ETAT_RETOUR_MAISON 4
 #define ETAT_REMPLISSAGE_STATION 5
+
 
 //IR
 #define IR_PIN 13
 
 #define IR_ADDRESS 0x00
-#define IR_BOISSON1       0x10
-#define  IR_BOISSON2        0x11
+#define IR_BOISSON1 0x10
+#define IR_BOISSON2 0x11
 
 //Mouvement predefini
 #define TEMPS_RECULER 1300
@@ -65,5 +68,6 @@
 //station
 #define VOLUME_REMPLISSAGE 125
 #define TEMPS_RECULER_STATION 1500
+#define TEMPS_AVANCE_STATION 1500
 
 #endif

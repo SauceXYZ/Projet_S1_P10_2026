@@ -58,6 +58,7 @@ void scanCup(void)
 {
     static bool scanning = false;
     static bool tournerDroite = false;
+    static bool retourCentre = false;
     if(!scanning)
     {
         scanning = true;
@@ -75,12 +76,21 @@ void scanCup(void)
         ENCODER_Reset(RIGHT);
         ENCODER_Reset(LEFT);
     }
-    else if((ENCODER_Read(RIGHT) <= -PULSE_TOURNER90 || ENCODER_Read(LEFT) >= PULSE_TOURNER90) && !tournerDroite)
+    else if((ENCODER_Read(RIGHT) <= -PULSE_TOURNER180 || ENCODER_Read(LEFT) >= PULSE_TOURNER180) && !tournerDroite && !retourCentre)
+    {
+        MOTOR_SetSpeed(RIGHT, VITESSE_TOURNER);
+        MOTOR_SetSpeed(LEFT, -VITESSE_TOURNER);
+        ENCODER_Reset(RIGHT);
+        ENCODER_Reset(LEFT);
+        retourCentre = true;
+    }
+    else if((ENCODER_Read(RIGHT) >= PULSE_TOURNER90 || ENCODER_Read(LEFT) <= -PULSE_TOURNER90) && !tournerDroite && retourCentre)
     {
         MOTOR_SetSpeed(RIGHT, 0);
         MOTOR_SetSpeed(LEFT, 0);
         ENCODER_Reset(RIGHT);
-        ENCODER_Reset(LEFT);
+        ENCODER_Reset(RIGHT);
+        scanning = false;
+        retourCentre = false;
     }
-
 }

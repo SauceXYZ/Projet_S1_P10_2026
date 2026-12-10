@@ -13,8 +13,9 @@ float pidStep(int mesure);
 
 int getCupPosition(void)
 {
-    char objet;
-    int data = Serial1RX(objet);
+    int data;
+    int null;
+    Serial1RX(data,null);
     if(data > 0)
     {
         return data;

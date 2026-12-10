@@ -64,7 +64,11 @@ int interactionEcran(int& etat)
       return -1;
     }
   }
+  if(!SKIP_RFID)
+  {
+    Serial2.println("rfid");
 
+  }
   receptionRFID();
   return -1;
 }
