@@ -156,7 +156,7 @@ void loop()
         }
       }
       vaVersMaison = true;
-      if(positionCup > 0 && vaVersMaison)
+      if(positionCup > 0 && vaVersMaison && grosseurCup < STATION_GROSSEUR_CUP)
       {
         goToCup(positionCup);
       }
