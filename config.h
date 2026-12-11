@@ -66,7 +66,7 @@
 #define PULSE_TOURNER180 4000
 #define PULSE_TOURNER90 PULSE_TOURNER180/2
 #define PULSE_TOURNER5 PULSE_TOURNER180/36
-#define SCAN_CUP_ANGLE 45 // Degrees on each side, in multiples of 5
+#define SCAN_CUP_ANGLE 45
 
 
 //station
