@@ -13,7 +13,7 @@ Inclure les librairies de functions que vous voulez utiliser
 
 int etat = ETAT_ATTENTE;
 int choixBoisson = -1;
-int niveauLiquide1 = 0;
+int niveauLiquide1 = VOLUME_REMPLISSAGE;
 int niveauLiquide2 = VOLUME_REMPLISSAGE;
 int positionCup = -3;
 int grosseurCup = -3;
@@ -37,8 +37,7 @@ void setup(){
   delay(100);
   Serial.println("Initialisation complete");
 
-  Serial2.println("Initialisation complete");
-
+  
 }
 
 /*
@@ -159,7 +158,7 @@ void loop()
         goToCup(positionStation);
         stationTrouve = true;
       }
-      else if(stationTrouve)
+      else if(stationTrouve && grosseurStation < MAX_STATION_GROSSEUR)
       {
         Serial.println("Arrive station");
         delay(100);
@@ -194,15 +193,19 @@ void loop()
       {
         Serial.println("Remplissage boisson 1");
         envoyerLiquide(IR_BOISSON1);
+        delay(100);
         envoyerLiquide(IR_BOISSON1);
+        delay(100);
         envoyerLiquide(IR_BOISSON1);
-        //niveauLiquide1 += VOLUME_REMPLISSAGE;
+        niveauLiquide1 += VOLUME_REMPLISSAGE;
       }
       else if(niveauLiquide2 < VOLUME_REMPLISSAGE)
       {
         Serial.println("Remplissage boisson 2");
         envoyerLiquide(IR_BOISSON2);
+        delay(100);
         envoyerLiquide(IR_BOISSON2);
+        delay(100);
         envoyerLiquide(IR_BOISSON2);
         niveauLiquide2 += VOLUME_REMPLISSAGE;
       }
