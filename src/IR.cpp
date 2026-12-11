@@ -8,6 +8,7 @@
 
 
 void initIR() {
+  pinMode(IR_PIN, OUTPUT);
   IrSender.begin(IR_PIN);
 }
 void envoyerLiquide(uint8_t liquide) {

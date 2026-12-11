@@ -27,7 +27,7 @@
 //Pompe
 #define PIN_POMPE_DROITE 49
 #define PIN_POMPE_GAUCHE 47
-#define POMPE_DELAY 1500
+#define POMPE_DELAY 15000
 #define CHOIX_BOISSON1 0
 #define CHOIX_BOISSON2 1
 #define VOLUME_LIQUIDE_VERSE 45
@@ -39,7 +39,7 @@
 #define BOISSON2 "Jus d'orange"
 #define BAUD_RFID 9600
 #define SKIP_RFID false
-#define SKIP_INTERACTION true
+#define SKIP_INTERACTION false
 
 
 //Etat Boucle Principale
@@ -63,7 +63,7 @@
 #define VITESSE_RECULER 0.15
 #define VITESSE_AVANCER 0.15
 #define VITESSE_TOURNER 0.10
-#define PULSE_TOURNER180 3900
+#define PULSE_TOURNER180 4000
 #define PULSE_TOURNER90 PULSE_TOURNER180/2
 #define PULSE_TOURNER5 PULSE_TOURNER180/36
 #define SCAN_CUP_ANGLE 45 // Degrees on each side, in multiples of 5
@@ -72,8 +72,9 @@
 //station
 #define VOLUME_REMPLISSAGE 135
 #define TEMPS_RECULER_STATION 3300
-#define TEMPS_AVANCE_STATION 1500
+#define TEMPS_AVANCE_STATION 3300
 #define MAX_STATION_GROSSEUR 714
 #define SEUIL_REMPLISSAGE 10
+#define TEMPS_REMPLISSAGE 3000
 
 #endif

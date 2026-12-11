@@ -13,7 +13,7 @@ Inclure les librairies de functions que vous voulez utiliser
 
 int etat = ETAT_ATTENTE;
 int choixBoisson = -1;
-int niveauLiquide1 = VOLUME_REMPLISSAGE;
+int niveauLiquide1 = 0;
 int niveauLiquide2 = VOLUME_REMPLISSAGE;
 int positionCup = -3;
 int grosseurCup = -3;
@@ -33,6 +33,7 @@ void setup(){
   serialInit3_3V(BAUD);
   initInteraction();
   initPompe();
+  initIR();
   delay(100);
   Serial.println("Initialisation complete");
 
@@ -188,18 +189,25 @@ void loop()
     case ETAT_REMPLISSAGE_STATION:
 
       recule_temps(TEMPS_RECULER_STATION);
-      while(1);
 
       if(niveauLiquide1 < VOLUME_REMPLISSAGE)
       {
         Serial.println("Remplissage boisson 1");
-        niveauLiquide1 += VOLUME_REMPLISSAGE;
+        envoyerLiquide(IR_BOISSON1);
+        envoyerLiquide(IR_BOISSON1);
+        envoyerLiquide(IR_BOISSON1);
+        //niveauLiquide1 += VOLUME_REMPLISSAGE;
       }
       else if(niveauLiquide2 < VOLUME_REMPLISSAGE)
       {
         Serial.println("Remplissage boisson 2");
+        envoyerLiquide(IR_BOISSON2);
+        envoyerLiquide(IR_BOISSON2);
+        envoyerLiquide(IR_BOISSON2);
         niveauLiquide2 += VOLUME_REMPLISSAGE;
       }
+      delay(TEMPS_REMPLISSAGE+2000);
+      Serial.println("Remplissage Fini");
 
       avance_temps(TEMPS_AVANCE_STATION);
       etat = ETAT_ATTENTE;
